@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Population Census Visualization</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Interactive Census Explorer</p>
+      <h1>Population Census Visualization</h1>
+    </div>
+    <div class="year-control" aria-label="Census year selector">
+      <button class="year-button active" type="button" data-year="2000">2000</button>
+      <button class="year-button" type="button" data-year="2010">2010</button>
+      <button class="year-button" type="button" data-year="2020">2020</button>
+      <button class="year-button" type="button" data-year="2030">2030</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="control-panel" aria-label="Census filters">
+      <label>
+        Region
+        <select id="regionFilter">
+          <option value="all">All regions</option>
+        </select>
+      </label>
+      <label>
+        Metric
+        <select id="metricFilter">
+          <option value="population">Population</option>
+          <option value="growth">Growth rate</option>
+          <option value="density">Density</option>
+          <option value="literacy">Literacy</option>
+        </select>
+      </label>
+      <label class="range-label">
+        Minimum population
+        <span id="populationValue">0M</span>
+        <input id="populationRange" type="range" min="0" max="120" value="0">
+      </label>
+    </section>
+
+    <section class="stat-grid" aria-label="Census summary">
+      <article class="stat">
+        <span>Total Population</span>
+        <strong id="totalPopulation">0</strong>
+      </article>
+      <article class="stat">
+        <span>Average Growth</span>
+        <strong id="averageGrowth">0%</strong>
+      </article>
+      <article class="stat">
+        <span>Urban Share</span>
+        <strong id="urbanShare">0%</strong>
+      </article>
+      <article class="stat">
+        <span>Median Age</span>
+        <strong id="medianAge">0</strong>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel panel-wide">
+        <div class="panel-heading">
+          <h2>Population by Region</h2>
+          <p id="barContext">Sorted by selected metric</p>
+        </div>
+        <canvas id="barChart" width="900" height="380" aria-label="Bar chart of census metrics"></canvas>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Age Structure</h2>
+          <p>Share of selected population</p>
+        </div>
+        <canvas id="ageChart" width="430" height="320" aria-label="Donut chart of age groups"></canvas>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <h2>Settlement Pattern</h2>
+          <p>Urban and rural population split</p>
+        </div>
+        <canvas id="settlementChart" width="430" height="320" aria-label="Urban rural comparison chart"></canvas>
+      </article>
+    </section>
+
+    <section class="region-section">
+      <div class="section-heading">
+        <h2>Regional Census Table</h2>
+        <p>Click a region to focus the dashboard.</p>
+      </div>
+      <div id="regionCards" class="region-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
